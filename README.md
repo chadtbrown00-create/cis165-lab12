@@ -1,225 +1,119 @@
-# CIS-165 Lab 12: Array Extremes and Counting Values
+# Lab 12: Array Min/Max and Counting Values
 
-**Course Section:** CIS-165-W198
+**Course:** CIS-165-W198
 
-## Initial Plan
+## Program 1: Array Minimum and Maximum
 
-### Program 1: Array Minimum and Maximum
+### Initial Plan
 
-I will create an integer array named `values` containing five elements. I will use `rand()` and a `for` loop to populate the array with random integers between 1 and 100. I will initialize the minimum and maximum variables using the first array element. Then I will use another `for` loop to compare each element against the current minimum and maximum. Finally, I will display the array, its smallest value, and its largest value.
+For the first program, I am going to create an array with 5 random numbers. I will use a for loop to fill the array and then go through the numbers to find the smallest and largest values. I will start by setting both the minimum and maximum to the first number in the array. Then I will compare the rest of the numbers to find the correct results.
 
-### Program 2: Count Values Below a Target
+### Program Description
 
-I will create an integer array containing ten elements using the named constant `SIZE = 10`. I will populate the array with random integers between 1 and 150 using `rand()` and a `for` loop. I will ask the user to enter an integer target and initialize a counter to zero. Another `for` loop will check each array element and increase the counter only when the element is strictly less than the target. Finally, I will display the array, the target, and the number of values below it.
+The program creates an array of 5 random numbers between 1 and 100. It uses a for loop to fill the array and another loop to find the smallest and largest values. The results and the array values are then displayed.
 
-## Program Details
+### How to Run
 
-| Requirement | Program 1 | Program 2 |
-|---|---|---|
-| Source file | array_min_max.cpp | count_less.cpp |
-| Array size | 5 | 10 |
-| Random range | 1–100 | 1–150 |
-| Random generation | rand() | rand() |
-| Processing | Find minimum and maximum | Count values below target |
+Compile using C++17:
 
-## Compile and Run Instructions
+```bash
+g++ -std=c++17 -Wall -Wextra array_min_max.cpp -o array_min_max
+```
 
-Both programs are separate C++ programs and must be compiled and run independently.
+Run:
 
-Using g++:
+```bash
+./array_min_max
+```
 
-Compile Program 1:
+I used OnlineGDB with C++17 to compile and run the program.
 
-`g++ -std=c++17 -Wall -Wextra array_min_max.cpp -o array_min_max`
+### Testing
 
-Run Program 1:
+| Test | Array Values | Expected Minimum | Expected Maximum | Actual Result |
+|---|---|---:|---:|---|
+| 1 | 8, 3, 12, 3, 6 | 3 | 12 | Passed |
+| 2 | -8, -3, -12, -3, -6 | -12 | -3 | Passed |
+| 3 | 5, 5, 5, 5, 5 | 5 | 5 | Passed |
+| 4 | 14, -2, 0, 14, 6 | -2 | 14 | Passed |
+| Final random test | 34, 19, 2, 62, 74 | 2 | 74 | Passed |
 
-`./array_min_max`
+The final random test produced the correct minimum and maximum values. All generated numbers were within the required range of 1–100.
 
-Compile Program 2:
+## Program 2: Count Values Below a Target
 
-`g++ -std=c++17 -Wall -Wextra count_less.cpp -o count_less`
+### Initial Plan
 
-Run Program 2:
+For the second program, I am going to create an array with 10 random numbers. The program will ask the user to enter a target number. I will use a for loop to check each number in the array and count how many are less than the target. I will make sure the program only counts numbers that are strictly less than the target, not numbers that are equal to it.
 
-`./count_less`
+### Program Description
 
-I used OnlineGDB with C++17 to compile and run the programs.
+The program creates an array of 10 random numbers between 1 and 150. It asks the user to enter a target value and uses a for loop to count how many array values are strictly less than the target. It then displays the array, target value, and count.
 
-## Program 1: Minimum and Maximum Testing
+### How to Run
 
-### Test 1: Assignment example
+Compile using C++17:
 
-Original array: `8 3 12 3 6`
+```bash
+g++ -std=c++17 -Wall -Wextra count_less.cpp -o count_less
+```
 
-Expected:
-- Smallest: 3
-- Largest: 12
+Run:
 
-Actual:
-- Smallest: 3
-- Largest: 12
+```bash
+./count_less
+```
 
-Result: Passed.
+I used OnlineGDB with C++17 to compile and run the program.
 
-### Test 2: Negative numbers
+### Testing
 
-Original array: `-8 -3 -12 -3 -6`
+| Test | Target | Expected Count | Actual Count | Result |
+|---|---:|---:|---:|---|
+| 1. Assignment array | 10 | 2 | 2 | Passed |
+| 2. Assignment array | 0 | 0 | 0 | Passed |
+| 3. Assignment array | 200 | 10 | 10 | Passed |
+| 4. Additional array with negative values | 0 | 3 | 3 | Passed |
+| Final random test | 75 | 3 | 3 | Passed |
 
-Expected:
-- Smallest: -12
-- Largest: -3
+The assignment array used for the first three tests was:
 
-Actual:
-- Smallest: -12
-- Largest: -3
+`8, 10, 125, 17, 50, 5, 13, 138, 87, 90`
 
-Result: Passed.
+For Test 1, the program correctly counted only 8 and 5. It did not count 10 because the condition checks for values strictly less than the target.
 
-### Test 3: Repeated values
+The additional test used this array:
 
-Original array: `5 5 5 5 5`
+`-5, 0, 12, -5, 8, 20, 0, 3, -1, 12`
 
-Expected:
-- Smallest: 5
-- Largest: 5
+With a target of 0, the program correctly counted -5, -5, and -1.
 
-Actual:
-- Smallest: 5
-- Largest: 5
+The final random test used a target of 75 and generated:
 
-Result: Passed.
+`103, 140, 4, 150, 149, 122, 22, 115, 105, 62`
 
-### Test 4: Additional test
+The program correctly counted 3 values below 75: 4, 22, and 62. All generated numbers were within the required range of 1–150.
 
-Original array: `14 -2 0 14 6`
+## Program Explanations
 
-Expected:
-- Smallest: -2
-- Largest: 14
+### 1. How does the program find the smallest and largest values?
 
-Actual:
-- Smallest: -2
-- Largest: 14
+The program starts by setting the minimum and maximum variables equal to the first element in the array. It then uses a for loop to compare each element with the current minimum and maximum. If a smaller or larger value is found, the corresponding variable is updated.
 
-Result: Passed.
+### 2. Why initialize minimum and maximum with the first array element?
 
-This test checked negative numbers, zero, and repeated maximum values.
+Initializing both variables with the first array element allows the program to work with positive numbers, negative numbers, and arrays where all values are the same. It also avoids assuming that the values will always be positive.
 
-### Test 5: Final random run
+### 3. How does the second program count values below the target?
 
-Actual array: `34 19 2 62 74`
+The program starts the count at zero and uses a for loop to check every element in the array. If an element is less than the target, the count increases by one.
 
-Expected:
-- Smallest: 2
-- Largest: 74
+### 4. What is the difference between less than and less than or equal to?
 
-Actual:
-- Smallest: 2
-- Largest: 74
+The less-than operator (`<`) only counts values that are smaller than the target. The less-than-or-equal-to operator (`<=`) would also count values that are equal to the target. This program uses `<` because it needs to count only values strictly below the target.
 
-Result: Passed.
+## Final Testing Summary
 
-All five values were within the 1–100 random range.
+Both programs were tested using the required assignment examples and additional test cases. The expected results matched the actual results in all reported tests.
 
-## Program 2: Counting Values Below a Target
-
-### Test 1: Assignment example
-
-Array: `8 10 125 17 50 5 13 138 87 90`
-
-Target: 10
-
-Expected count: 2
-
-Actual count: 2
-
-Result: Passed.
-
-Only 8 and 5 were counted. The value 10 was excluded because the comparison uses strictly less than.
-
-### Test 2: Zero matches
-
-Array: `8 10 125 17 50 5 13 138 87 90`
-
-Target: 0
-
-Expected count: 0
-
-Actual count: 0
-
-Result: Passed.
-
-No values were below zero.
-
-### Test 3: All values match
-
-Array: `8 10 125 17 50 5 13 138 87 90`
-
-Target: 200
-
-Expected count: 10
-
-Actual count: 10
-
-Result: Passed.
-
-All ten values were below 200.
-
-### Test 4: Additional test
-
-Array: `-5 0 12 -5 8 20 0 3 -1 12`
-
-Target: 0
-
-Expected count: 3
-
-Actual count: 3
-
-Result: Passed.
-
-The values -5, -5, and -1 were counted. Both zeroes were excluded.
-
-### Test 5: Final random run
-
-Actual array: `103 140 4 150 149 122 22 115 105 62`
-
-Target: 75
-
-Expected count: 3
-
-Actual count: 3
-
-Result: Passed.
-
-The values below 75 were 4, 22, and 62. All ten values were within the 1–150 random range.
-
-## Code Explanation
-
-### 1. Why should minimum and maximum start with an actual array element?
-
-Starting both variables with `values[0]` gives them a real value from the array. This ensures the program works with negative numbers and does not depend on an arbitrary starting number.
-
-### 2. How do the for-loop bounds match the array sizes?
-
-Program 1 uses `SIZE = 5`, so its loops use `i < SIZE` and visit indices 0 through 4.
-
-Program 2 uses `SIZE = 10`, so its loops visit indices 0 through 9. This ensures every array element is processed without accessing an invalid index.
-
-### 3. Why does the count use < rather than <=, and when is the counter initialized?
-
-The assignment asks for values strictly less than the target. Therefore, the program uses `<` instead of `<=`. The counter is initialized to zero before the counting loop begins.
-
-### 4. What do the zero-match, all-match, and repeated-value tests check?
-
-The zero-match test checks that the counter remains zero when no elements qualify. The all-match test checks that every element is counted when all values are below the target. The repeated-value tests check that duplicate numbers are handled correctly without changing the minimum, maximum, or counting logic.
-
-## Final Restoration and Verification
-
-Both programs were restored to use random-number generation after the temporary fixed-array tests.
-
-- `array_min_max.cpp`: Restored `rand()` population with a range of 1–100.
-- `count_less.cpp`: Restored `rand()` population with a range of 1–150.
-- All required fixed-array tests were completed.
-- Both final random runs were checked manually against their displayed results.
-- Both programs were run separately using OnlineGDB with C++17.
+After testing, both programs were restored to their random-number generation versions. The final random runs were checked to make sure the programs still produced the correct results.
